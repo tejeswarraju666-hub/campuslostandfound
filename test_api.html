@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Lost & Found - API Test</title>
+</head>
+<body>
+    <h1>Campus Lost & Found API</h1>
+    <p><strong>This is a REST API, not a web application.</strong></p>
+    
+    <h2>Available Endpoints:</h2>
+    <ul>
+        <li>GET <a href="http://localhost:8085/items">http://localhost:8085/items</a></li>
+        <li>GET <a href="http://localhost:8085/users">http://localhost:8085/users</a></li>
+        <li>POST http://localhost:8085/auth/login (use Postman/curl)</li>
+        <li>POST http://localhost:8085/auth/register (use Postman/curl)</li>
+    </ul>
+    
+    <h2>Test Login with curl:</h2>
+    <pre>
+curl -X POST http://localhost:8085/auth/login \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "email=admin@campus.edu&password=admin123"
+    </pre>
+    
+    <h2>Test Register with curl:</h2>
+    <pre>
+curl -X POST http://localhost:8085/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Test User",
+    "email": "test@example.com", 
+    "password": "password123",
+    "role": "USER"
+  }'
+    </pre>
+    
+    <p><strong>Use Postman, curl, or the React frontend to interact with this API.</strong></p>
+</body>
+</html>

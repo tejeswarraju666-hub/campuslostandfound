@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .theme-1 { --primary: #667eea; --secondary: #764ba2; }
+        .theme-2 { --primary: #f093fb; --secondary: #f5576c; }
+        .theme-3 { --primary: #4facfe; --secondary: #00f2fe; }
+        .theme-4 { --primary: #43e97b; --secondary: #38f9d7; }
+        .theme-5 { --primary: #fa709a; --secondary: #fee140; }
+        .theme-6 { --primary: #a8edea; --secondary: #fed6e3; }
+        .theme-7 { --primary: #ff9a9e; --secondary: #fecfef; }
+        .theme-8 { --primary: #ffecd2; --secondary: #fcb69f; }
+        .theme-9 { --primary: #ff8a80; --secondary: #ea6100; }
+        .theme-10 { --primary: #667db6; --secondary: #0082c8; }
+        .theme-11 { --primary: #f8cdda; --secondary: #1d2b64; }
+        .theme-12 { --primary: #89f7fe; --secondary: #66a6ff; }
+        .theme-13 { --primary: #fdbb2d; --secondary: #22c1c3; }
+        .theme-14 { --primary: #e056fd; --secondary: #f18ca0; }
+        .theme-15 { --primary: #f5f7fa; --secondary: #c3cfe2; }
+        .theme-16 { --primary: #667eea; --secondary: #764ba2; }
+        .theme-17 { --primary: #f093fb; --secondary: #f5576c; }
+        .theme-18 { --primary: #4facfe; --secondary: #00f2fe; }
+        .theme-19 { --primary: #43e97b; --secondary: #38f9d7; }
+        .theme-20 { --primary: #fa709a; --secondary: #fee140; }
+        
+        .themed-bg { background: linear-gradient(135deg, var(--primary), var(--secondary)) !important; }
+        .themed-btn { background: linear-gradient(45deg, var(--primary), var(--secondary)) !important; border: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark themed-bg">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/dashboard">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/7af4e322-a4e6-4620-a4f2-89f8ae9e4305.png" alt="Logo" width="32" height="32" class="me-2" style="object-fit: cover; object-position: center; transform: scale(1.05); border-radius: 50%; overflow: hidden;">
+                Campus Lost & Found
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                        <img src="https://via.placeholder.com/32x32/007bff/ffffff?text=U" alt="Profile" class="rounded-circle me-2" width="32" height="32" style="object-fit: cover;">
+                        <span th:text="${firstName != null ? firstName : 'User'}">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile">Update Profile</a></li>
+                        <li><a class="dropdown-item" href="/my-activities">My Activities</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/feedback">Feedback</a></li>
+                        <li><a class="dropdown-item" href="/" onclick="return confirmLogout()">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mt-4">
+        <!-- Success Message -->
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <!-- Error Message -->
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <h2>Welcome to Campus Lost & Found</h2>
+                <p class="lead" th:text="${firstName != null ? 'Hello ' + firstName + '!' : 'Hello there!'}">Hello there!</p>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-plus-circle fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Report Lost Item</h5>
+                        <p class="card-text">Lost something? Report it here so others can help you find it.</p>
+                        <a href="/add-item?type=lost" class="btn btn-danger themed-btn">Report Lost Item</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Report Found Item</h5>
+                        <p class="card-text">Found something? Report it here to help the owner find it.</p>
+                        <a href="/add-item?type=found" class="btn btn-success themed-btn">Report Found Item</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">View All Items</h5>
+                        <p class="card-text">Browse all lost and found items to see if you can help.</p>
+                        <a href="/view-items" class="btn btn-info themed-btn">View All Items</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Recent Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${recentItems != null and !recentItems.empty}">
+                            <div th:each="item : ${recentItems}" class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                <div>
+                                    <strong th:text="${item.title}">Item Title</strong>
+                                    <span th:class="'badge ms-2 ' + (${item.status.name()} == 'LOST' ? 'bg-danger' : 'bg-success')" th:text="${item.status.name()}">STATUS</span>
+                                    <br>
+                                    <small class="text-muted" th:text="${item.location}">Location</small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">Posted by: 
+                                        <span th:text="${item.status.name() == 'LOST' ? (item.lostBy != null ? item.lostBy.name : 'Unknown') : (item.foundBy != null ? item.foundBy.name : 'Unknown')}">User</span>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div th:if="${recentItems == null or recentItems.empty}" class="text-center py-3">
+                            <p class="text-muted">No recent activity. Be the first to report an item!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function getThemeForOS() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const themes = {
+                'android': Math.floor(Math.random() * 5) + 1,
+                'iphone': Math.floor(Math.random() * 5) + 6,
+                'ipad': Math.floor(Math.random() * 5) + 6,
+                'windows': Math.floor(Math.random() * 5) + 11,
+                'mac': Math.floor(Math.random() * 5) + 16,
+                'linux': Math.floor(Math.random() * 4) + 17
+            };
+            
+            for (let os in themes) {
+                if (userAgent.includes(os)) return themes[os];
+            }
+            return Math.floor(Math.random() * 20) + 1;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeNumber = getThemeForOS();
+            document.body.className += ' theme-' + themeNumber;
+        });
+        
+        function confirmLogout() {
+            return confirm('Are you sure you want to logout?');
+        }
+    </script>
+</body>
+</html>
